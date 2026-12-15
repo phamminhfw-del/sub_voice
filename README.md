@@ -1,12 +1,18 @@
 # Sub Voice
 
-A WXT browser extension scaffold using TypeScript and React. The popup in `entrypoints/popup/` is intentionally blank.
+A Chrome Manifest V3 extension built with Vite+, React, and TypeScript. The popup is intentionally blank.
 
-With Node.js 22.12 or newer:
+Use Node.js 22.18+ on the 22.x line, 24.11+ on the 24.x line, or 26+. No global Vite+ install is needed.
 
 ```sh
 npm ci
-npm run dev
+npm run build
 ```
 
-Use `npm run typecheck` to check types and `npm run build` to generate an unpacked Chrome extension in `.output/chrome-mv3/`.
+The build formats source files in place with Oxfmt, runs Oxlint, then bundles the extension. In `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select `.output/chrome-mv3/`.
+
+- `npm run dev` watches and rebuilds the unpacked extension. Reload it in Chrome after edits.
+- `npm run format` and `npm run lint` run the formatter and linter independently.
+- `npm run typecheck` checks TypeScript without emitting files.
+- `npm run zip` builds and packages the extension into `.output/sub-voice-<version>-chrome.zip`.
+- `npm run link -- ../my-package` links a local npm package through Vite+. This is separate from loading the extension in Chrome.

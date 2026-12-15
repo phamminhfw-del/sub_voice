@@ -2,17 +2,16 @@
   "name": "sub-voice",
   "version": "0.0.0",
   "private": true,
+  "description": "A Chrome extension scaffold using React and TypeScript.",
   "type": "module",
-  "description": "A WXT browser extension scaffold using React and TypeScript.",
-  "engines": {
-    "node": ">=22.12.0"
-  },
   "scripts": {
-    "dev": "wxt",
-    "build": "wxt build",
-    "zip": "wxt zip",
-    "typecheck": "tsc --noEmit",
-    "postinstall": "wxt prepare"
+    "dev": "vp build --watch --mode development",
+    "build": "npm run format && npm run lint && vp build",
+    "lint": "vp lint --deny-warnings",
+    "format": "vp fmt --write",
+    "link": "vp link",
+    "zip": "npm run build && web-ext build --source-dir .output/chrome-mv3 --artifacts-dir .output --filename {name}-{version}-chrome.zip --overwrite-dest",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -21,9 +20,15 @@
   "devDependencies": {
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@wxt-dev/module-react": "^1.2.2",
     "typescript": "~5.9.3",
-    "web-ext": "^10.10.0",
-    "wxt": "^0.21.5"
+    "vite-plus": "1.10.0",
+    "web-ext": "^10.10.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   }
 }
